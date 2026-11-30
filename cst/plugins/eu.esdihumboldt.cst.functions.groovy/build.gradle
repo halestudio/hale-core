@@ -38,4 +38,8 @@ dependencies {
   implementation project(':util:plugins:eu.esdihumboldt.util')
   implementation project(':util:plugins:eu.esdihumboldt.util.groovy')
   implementation project(':util:plugins:eu.esdihumboldt.util.groovy.sandbox')
+
+  testImplementation testLibs.junit4
+  testImplementation project(':util:plugins:eu.esdihumboldt.util.test')
+  testImplementation project(':common:plugins:eu.esdihumboldt.hale.common.schema.groovy')
 }
