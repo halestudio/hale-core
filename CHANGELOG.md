@@ -1,3 +1,28 @@
+## [7.0.1](https://github.com/halestudio/hale-core/compare/v7.0.0...v7.0.1) (2026-12-03)
+
+### Bug Fixes
+
+* **deps): adapt to the updates of fix(deps:** update schemacrawler to v18 ([79e7597](https://github.com/halestudio/hale-core/commit/79e75972b91c6095f5e979b7988fe620eccd3522))
+* **deps:** adapt to com.haleconnect.api:haleconnect-user-api 1.1.0 ([f99db80](https://github.com/halestudio/hale-core/commit/f99db80e5b93133d885ca1df3be75221b647746c))
+* **deps:** update apache-poi monorepo to v6 ([ee72a5c](https://github.com/halestudio/hale-core/commit/ee72a5cf3ae89b1219e39ee0e58c17d7b618d456))
+* **deps:** update deegree to v3.6.15 ([49e4cab](https://github.com/halestudio/hale-core/commit/49e4cabae3e252209d704fd54ba735ef4e7380ae))
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.23.0 ([5a2b879](https://github.com/halestudio/hale-core/commit/5a2b8795e86a6047c33d6f7418b7da3b76f6f6a6))
+* **deps:** update dependency com.haleconnect.api:haleconnect-user-api to v1.1.0 ([12f01a4](https://github.com/halestudio/hale-core/commit/12f01a4e7a1b6ff21bb812406ccaf54fb7f10437))
+* **deps:** update dependency com.typesafe:config to v1.4.10 ([581cbe7](https://github.com/halestudio/hale-core/commit/581cbe7dc786163a4220f65491e3c9fb2b91dedb))
+* **deps:** update dependency joda-time:joda-time to v2.15.1 ([4955ede](https://github.com/halestudio/hale-core/commit/4955ede53bda67f3ca15ee14448b4bb12c2764f5))
+* **deps:** update dependency net.sf.ucanaccess:ucanaccess to v5.3.0 ([2668d42](https://github.com/halestudio/hale-core/commit/2668d42d126410f4e793c39eec6ab0a7c2a93f37))
+* **deps:** update dependency org.apache.parquet:parquet-hadoop to v1.18.2 ([682b4d2](https://github.com/halestudio/hale-core/commit/682b4d2db42128d43e87d2c3ff541868329506df))
+* **deps:** update dependency org.postgresql:postgresql to v42.7.15 ([b38e7ca](https://github.com/halestudio/hale-core/commit/b38e7ca70d2dcaa68e8281a103a59e658107b8a5))
+* **deps:** update dependency org.xerial:sqlite-jdbc to v3.54.1.0 ([4d11933](https://github.com/halestudio/hale-core/commit/4d11933bcc64ebafb7dbe1615b17dc35131ca828))
+* **deps:** update geotools to v35.2 ([69fa20b](https://github.com/halestudio/hale-core/commit/69fa20b59264867602c1a4ca62cf53a248fac0d1))
+* **deps:** update hadoop to v3.5.0 ([2246798](https://github.com/halestudio/hale-core/commit/22467989b8f610e139ce38a8539605151569a5f7))
+* **deps:** update logback dependencies to v1.6.8 ([f943de3](https://github.com/halestudio/hale-core/commit/f943de3e31248562abfc5554e497333820e08b46))
+* **deps:** update protobuf monorepo to v4.36.2 ([c24f782](https://github.com/halestudio/hale-core/commit/c24f782461258f7a863512cd87abf55cad91e0c1))
+* **deps:** update schemacrawler to v18 ([9b2c1ac](https://github.com/halestudio/hale-core/commit/9b2c1ac5b9f8df32db13a8f201c8d2ebe3a3d11c))
+* **deps:** update spring core to v7.1.0 ([ff1e9ca](https://github.com/halestudio/hale-core/commit/ff1e9ca555feda112af571a94b659466285555e6))
+* **gml:** don't fail on a nilReason property missing in the definition ([4ad1ed8](https://github.com/halestudio/hale-core/commit/4ad1ed8eac72efb27d9f418d05a6b130abcf95ce)), closes [ING-5512](https://wetransform.atlassian.net/browse/ING-5512)
+* **groovy:** don't use instances returned by a script as instance value ([37cee51](https://github.com/halestudio/hale-core/commit/37cee51279af86615c9330d431912438275f534f)), closes [ING-5512](https://wetransform.atlassian.net/browse/ING-5512)
+
 ## [7.0.0](https://github.com/halestudio/hale-core/compare/v6.5.2...v7.0.0) (2026-11-24)
 
 ### ⚠ BREAKING CHANGES
