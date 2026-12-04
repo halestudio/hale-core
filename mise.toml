@@ -7,7 +7,7 @@ hk = "2.15.0"
 # external GeoParquet validators used in tests of the GeoParquet plugin
 uv = "0.13.13"
 "pipx:geoparquet-io" = "1.8.0"
-"pipx:portolan-cli" = "0.9.0"
+"pipx:portolan-cli" = "0.10.0"
 
 [hooks]
 enter = "mise x -- hk install --mise"
