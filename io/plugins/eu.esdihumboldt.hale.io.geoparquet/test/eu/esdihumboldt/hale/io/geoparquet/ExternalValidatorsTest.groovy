@@ -223,6 +223,13 @@ class ExternalValidatorsTest extends AbstractPlatformTest {
 		// ignored for this file
 		ExternalValidators.evaluatePortolanCheck('test.parquet',
 				new ExternalValidators.Result(exitCode: 1, output: JsonOutput.toJson(report)), ['PTL-DAT-007'])
+		// inconclusive spatial ordering check (info) is ignored, unsorted data (warning) is not
+		report = portolanReport()
+		report.data.findings << [rule_id: 'PTL-DAT-006', severity: 'info', message: 'too few rows to judge']
+		ExternalValidators.evaluatePortolanCheck('test.parquet',
+				new ExternalValidators.Result(exitCode: 1, output: JsonOutput.toJson(report)))
+		report.data.findings << [rule_id: 'PTL-DAT-006', severity: 'warning', message: 'rows are not spatially ordered']
+		assertPortolanFails(JsonOutput.toJson(report), 'PTL-DAT-006')
 		// no JSON
 		assertPortolanFails('Error: no catalog', 'did not produce JSON')
 	}
