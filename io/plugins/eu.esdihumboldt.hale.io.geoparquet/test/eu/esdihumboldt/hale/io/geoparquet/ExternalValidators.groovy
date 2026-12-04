@@ -90,11 +90,23 @@ class ExternalValidators {
 	 * <ul>
 	 * <li><code>PTL-PRV-001</code>: collection declares no providers</li>
 	 * <li><code>PTL-FIL-005</code>: README does not mention the data's provenance</li>
+	 * <li><code>PTL-DAT-020</code>: <code>table:columns</code> entries in the
+	 *   collection carry no description (since rashid 0.5)</li>
 	 * </ul>
 	 * Any other finding of severity error and any <code>PTL-DAT-*</code> finding
-	 * fails the validation.
+	 * fails the validation, except those in {@link #PORTOLAN_IGNORED_INFO_RULES}.
 	 */
-	static final Set<String> PORTOLAN_IGNORED_RULES = ['PTL-PRV-001', 'PTL-FIL-005'] as Set
+	static final Set<String> PORTOLAN_IGNORED_RULES = ['PTL-PRV-001', 'PTL-FIL-005', 'PTL-DAT-020'] as Set
+
+	/**
+	 * Portolan rules that are ignored if reported with severity <code>info</code>,
+	 * as the check was inconclusive then:
+	 * <ul>
+	 * <li><code>PTL-DAT-006</code>: too few rows to judge the spatial ordering
+	 *   (since rashid 0.5); unsorted data is still reported as warning</li>
+	 * </ul>
+	 */
+	static final Set<String> PORTOLAN_IGNORED_INFO_RULES = ['PTL-DAT-006'] as Set
 
 	private static final Map<String, Boolean> AVAILABLE = new ConcurrentHashMap<>()
 
@@ -284,7 +296,7 @@ class ExternalValidators {
 		// if statistics are not usable) fails, unless the rule is explicitly ignored.
 		Set<String> ignored = PORTOLAN_IGNORED_RULES + (ignorePortolanRules as Set)
 		def relevant = ((List) findings).findAll { f ->
-			!(f.rule_id in ignored) && (f.severity == 'error' || (f.rule_id as String)?.startsWith('PTL-DAT'))
+			!(f.rule_id in ignored) && !(f.severity == 'info' && f.rule_id in PORTOLAN_IGNORED_INFO_RULES) && (f.severity == 'error' || (f.rule_id as String)?.startsWith('PTL-DAT'))
 		}
 		assertTrue("portolan check reports findings for ${fileName}: ${relevant}\n$r", relevant.isEmpty())
 	}
