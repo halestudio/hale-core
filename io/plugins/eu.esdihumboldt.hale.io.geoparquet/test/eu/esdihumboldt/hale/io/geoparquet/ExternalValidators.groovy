@@ -96,7 +96,11 @@ class ExternalValidators {
 	 * Any other finding of severity error and any <code>PTL-DAT-*</code> finding
 	 * fails the validation, except those in {@link #PORTOLAN_IGNORED_INFO_RULES}.
 	 */
-	static final Set<String> PORTOLAN_IGNORED_RULES = ['PTL-PRV-001', 'PTL-FIL-005', 'PTL-DAT-020'] as Set
+	static final Set<String> PORTOLAN_IGNORED_RULES = [
+		'PTL-PRV-001',
+		'PTL-FIL-005',
+		'PTL-DAT-020'
+	] as Set
 
 	/**
 	 * Portolan rules that are ignored if reported with severity <code>info</code>,
