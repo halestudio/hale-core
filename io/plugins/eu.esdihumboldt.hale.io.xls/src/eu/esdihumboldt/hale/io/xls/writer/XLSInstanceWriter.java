@@ -169,16 +169,17 @@ public class XLSInstanceWriter extends AbstractTableInstanceWriter {
 			Instance instance = null;
 
 			headerRowStrings = new ArrayList<String>();
-			try {
-				instance = instanceIterator.next();
-			} catch (NoSuchElementException e) {
+			if (instanceIterator.hasNext()) {
+				try {
+					instance = instanceIterator.next();
+				} catch (NoSuchElementException e) {
+					// no readable instance, despite hasNext()
+				}
+			}
+			if (instance == null) {
+				// no instances of the type
 				if (!ignoreEmptyFeaturetypes) {
-					Sheet sheet = workbook.createSheet(selectedTypeName.getDisplayName());
-					Row headerRow = sheet.createRow(0);
-					super.getPropertyMap(selectedTypeName, headerRowStrings);
-					writeHeaderRow(headerRow, headerRowStrings);
-					setCellStyle(sheet, headerRowStrings.size());
-					resizeSheet(sheet);
+					addEmptySheet(selectedTypeName);
 				}
 				return;
 			}
@@ -215,6 +216,21 @@ public class XLSInstanceWriter extends AbstractTableInstanceWriter {
 			}
 
 		}
+	}
+
+	/**
+	 * Add a sheet for a type without instances, containing only the header row
+	 * derived from the type definition.
+	 *
+	 * @param type the type definition
+	 */
+	private void addEmptySheet(TypeDefinition type) {
+		Sheet sheet = workbook.createSheet(type.getDisplayName());
+		Row headerRow = sheet.createRow(0);
+		super.getPropertyMap(type, headerRowStrings);
+		writeHeaderRow(headerRow, headerRowStrings);
+		setCellStyle(sheet, headerRowStrings.size());
+		resizeSheet(sheet);
 	}
 
 	@Override

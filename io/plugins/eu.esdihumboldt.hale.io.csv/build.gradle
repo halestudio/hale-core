@@ -32,6 +32,7 @@ dependencies {
 
   testImplementation testLibs.junit4
   testImplementation project(':common:plugins:eu.esdihumboldt.hale.common.test')
+  testImplementation project(':common:plugins:eu.esdihumboldt.hale.common.instance.store.sqlite')
   testImplementation project(':common:plugins:eu.esdihumboldt.hale.common.instance.groovy')
   testImplementation project(':common:plugins:eu.esdihumboldt.hale.common.schema.groovy')
 
