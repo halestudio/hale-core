@@ -152,9 +152,15 @@ public class CSVInstanceWriter extends AbstractTableInstanceWriter {
 		// cleaning project after exporting data
 		try (ResourceIterator<Instance> instanceIterator = instances.iterator();) {
 			Instance instance = null;
-			try {
-				instance = instanceIterator.next();
-			} catch (NoSuchElementException e) {
+			if (instanceIterator.hasNext()) {
+				try {
+					instance = instanceIterator.next();
+				} catch (NoSuchElementException e) {
+					// no readable instance, despite hasNext()
+				}
+			}
+			if (instance == null) {
+				// no instances of the type - nothing to write
 				return;
 			}
 
