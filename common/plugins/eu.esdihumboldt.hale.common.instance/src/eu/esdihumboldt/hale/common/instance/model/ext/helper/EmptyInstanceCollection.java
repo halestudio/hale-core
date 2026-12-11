@@ -12,6 +12,7 @@
 package eu.esdihumboldt.hale.common.instance.model.ext.helper;
 
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 import eu.esdihumboldt.hale.common.instance.model.Filter;
 import eu.esdihumboldt.hale.common.instance.model.Instance;
@@ -45,7 +46,7 @@ public class EmptyInstanceCollection implements InstanceCollection2 {
 
 			@Override
 			public Instance next() {
-				return null;
+				throw new NoSuchElementException("Empty instance collection");
 			}
 
 			@Override
